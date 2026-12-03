@@ -1,8 +1,9 @@
 ---
 import Icon from './Icon.astro';
-import { site } from '../data/site';
+import { holdings, site } from '../data/site';
 const rows = [
   ['店舗名', site.name],
+  ['運営会社', holdings.name],
   ['所在地', `〒${site.postalCode}\n${site.address}`],
   ['最寄駅', site.station],
   ['即対応エリア', site.serviceArea],

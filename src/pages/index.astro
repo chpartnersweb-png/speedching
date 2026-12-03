@@ -3,12 +3,13 @@ import { Image } from 'astro:assets';
 import nightRoad from '../assets/generated/night-road-reservation-v1.png';
 import Brand from '../components/Brand.astro';
 import Hero from '../components/Hero.astro';
+import Holdings from '../components/Holdings.astro';
 import BusinessInfo from '../components/BusinessInfo.astro';
 import Icon from '../components/Icon.astro';
 import PhoneLink from '../components/PhoneLink.astro';
 import FareArea from '../components/FareArea.astro';
 import Seo from '../components/Seo.astro';
-import { site } from '../data/site';
+import { holdings, site } from '../data/site';
 import '../styles/global.css';
 
 const steps = [
@@ -31,9 +32,9 @@ const steps = [
     <a class="skip-link" href="#main">本文へ移動</a>
     <header class="site-header">
       <div class="site-header__inner section-shell">
-        <a class="site-header__brand" href="#top" aria-label="スピードチング ページの先頭へ"><Brand /></a>
-        <nav class="site-header__nav" aria-label="メインナビゲーション"><a href="#area-price">料金・エリア</a><a href="#hours">営業案内</a><a href="#storage">車のお預かり</a><a href="#information">店舗情報</a></nav>
-        <a class="site-header__phone" href={site.phoneHref} aria-label={`電話で予約・相談する ${site.phone}`}><Icon name="phone" /><span>{site.phone}</span><span class="site-header__phone-mobile">電話する</span></a>
+        <a class="site-header__brand" href="#top" aria-label={`${site.name} ページの先頭へ`}><Brand /></a>
+        <nav class="site-header__nav" aria-label="メインナビゲーション"><a href="#area-price">料金・エリア</a><a href="#hours">営業案内</a><a href="#storage">車のお預かり</a><a href="#information">店舗情報</a><a href="#group">グループ店舗</a></nav>
+        <a class="site-header__phone" href={site.phoneHref} aria-label={`スピードチングに電話で予約・相談する ${site.phone}`}><Icon name="phone" /><span>{site.phone}</span><span class="site-header__phone-mobile">代行予約</span></a>
       </div>
     </header>
 
@@ -68,6 +69,7 @@ const steps = [
       </section>
 
       <BusinessInfo />
+      <Holdings />
 
       <section class="reservation" aria-labelledby="reservation-title">
         <Image src={nightRoad} alt="" widths={[640, 1024, 1536]} sizes="100vw" format="webp" quality={80} loading="lazy" class="reservation__background" aria-hidden="true" />
@@ -75,8 +77,8 @@ const steps = [
       </section>
     </main>
 
-    <footer class="site-footer section-shell"><div><Brand /><p>〒{site.postalCode} {site.address}</p><small>© {new Date().getFullYear()} {site.name}</small></div><a class="back-top" href="#top"><span>ページの先頭へ</span><Icon name="up" /></a></footer>
-    <aside class="mobile-call" aria-label="電話予約"><PhoneLink compact /></aside>
+    <footer class="site-footer section-shell"><div><Brand /><p>〒{site.postalCode} {site.address}</p><p>運営会社：{holdings.name}</p><small>© {new Date().getFullYear()} {site.name}</small></div><a class="back-top" href="#top"><span>ページの先頭へ</span><Icon name="up" /></a></footer>
+    <aside class="mobile-call" aria-label="スピードチングの電話予約"><PhoneLink compact label="スピードチングの電話予約・相談" /></aside>
 
     <script>
       import { initMotion } from '../scripts/motion';

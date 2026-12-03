@@ -1,0 +1,57 @@
+---
+import { holdings } from '../data/site';
+---
+
+<section id="group" class="holdings section-shell" aria-labelledby="holdings-title">
+  <div class="section-heading">
+    <h2 id="holdings-title" class="section-title">グループ店舗</h2>
+    <p class="holdings__intro">{holdings.name}は、焼肉チング・BARチングも運営しています。</p>
+  </div>
+  <div class="holdings__stores">
+    {holdings.stores.map((store) => (
+      <article class="holdings__store">
+        <h3>{store.name}</h3>
+        <p class="holdings__address">〒{store.postalCode}<br />{store.address}</p>
+        <a class:list={['holdings__link', { 'holdings__link--instagram': store.url.includes('instagram.com') }]} href={store.url} target="_blank" rel="noopener noreferrer" aria-label={`${store.name}の${store.linkLabel}（新しいタブで開きます）`}>
+          <span class="holdings__link-icon" aria-hidden="true">
+            {store.url.includes('instagram.com') ? (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+            ) : (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18M5 6.5h14M5 17.5h14" /></svg>
+            )}
+          </span>
+          <span>{store.linkLabel}</span>
+        </a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .holdings { padding-bottom: 88px; }
+  .holdings__intro { margin-top: 12px; color: var(--muted); font-size: 16px; }
+  .holdings__stores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .holdings__store { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 28px; background: var(--panel); }
+  .holdings__store + .holdings__store { border-left: 1px solid var(--line); }
+  .holdings__store h3 { color: var(--orange); font-size: clamp(20px, 2.2vw, 27px); }
+  .holdings__address { margin-block: 16px 24px; font-size: 16px; color: var(--muted); overflow-wrap: anywhere; }
+  .holdings__link { --link-accent: var(--cyan); display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; min-height: 64px; margin-top: auto; padding: 12px 20px; border: 1px solid var(--link-accent); border-radius: 6px; background: var(--link-accent); color: var(--night); font-size: 16px; font-weight: 800; line-height: 1.5; box-shadow: inset 0 1px 0 #ffffff40; transition: transform .18s, background .18s, box-shadow .18s; }
+  .holdings__link--instagram { --link-accent: var(--pink); }
+  .holdings__link-icon { display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border-radius: 8px; background: #0b111b12; }
+  .holdings__link:hover, .holdings__link:focus-visible { background: var(--white); box-shadow: 0 6px 20px #00000030; transform: translateY(-2px); }
+  .holdings__link:active { transform: translateY(0); box-shadow: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .holdings__link { transition: none; }
+    .holdings__link:hover, .holdings__link:focus-visible { transform: none; }
+  }
+  @media (max-width: 1023px) {
+    .holdings__store { padding: 24px 18px; }
+  }
+  @media (max-width: 767px) {
+    .holdings { padding-bottom: 54px; }
+    .holdings__stores { grid-template-columns: 1fr; }
+    .holdings__store { padding: 24px; }
+    .holdings__store + .holdings__store { border-left: 0; border-top: 1px solid var(--line); }
+    .holdings__store h3 { font-size: 24px; }
+  }
+</style>

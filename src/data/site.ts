@@ -4,6 +4,26 @@ const initialFare = { distanceKm: 2, priceFrom: 1800, currency: 'JPY' } as const
 const initialFareText = `${initialFare.distanceKm}km ${initialFare.priceFrom.toLocaleString('ja-JP')}円〜`;
 const serviceAreas = ['都町', '西大分〜鶴崎方面'] as const;
 
+export const holdings = {
+  name: 'CHINGU holdings',
+  stores: [
+    {
+      name: '焼肉チング',
+      postalCode: '870-0953',
+      address: '大分市下郡東1丁目1-8',
+      url: 'https://yakiniku-chingu.com/',
+      linkLabel: '公式サイトを見る',
+    },
+    {
+      name: 'BARチング',
+      postalCode: '870-0034',
+      address: '大分市都町2丁目6-1 KYUDAIビル2階',
+      url: 'https://www.instagram.com/bar.chingu?cplk=Z3gxdTJhM3pnYWtx&utm_source=qr',
+      linkLabel: 'Instagramを見る',
+    },
+  ],
+} as const;
+
 export const site = {
   url: siteUrl,
   name: 'スピードチング',

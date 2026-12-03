@@ -1,20 +1,45 @@
-import { site } from '../data/site';
+import { holdings, site } from '../data/site';
 
 export function createStructuredData(imageUrl: string, canonicalUrl: string) {
   const businessId = `${site.url}#business`;
   const websiteId = `${site.url}#website`;
   const serviceId = `${site.url}#driving-service`;
+  const holdingsId = `${site.url}#organization`;
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': holdingsId,
+        name: holdings.name,
+        subOrganization: [
+          { '@id': businessId },
+          ...holdings.stores.map((store) => ({ '@id': store.url })),
+        ],
+      },
+      ...holdings.stores.map((store) => ({
+        '@type': 'LocalBusiness',
+        '@id': store.url,
+        name: store.name,
+        url: store.url,
+        parentOrganization: { '@id': holdingsId },
+        address: {
+          '@type': 'PostalAddress',
+          addressCountry: 'JP',
+          addressRegion: '大分県',
+          addressLocality: '大分市',
+          streetAddress: store.address.replace(/^大分市/, ''),
+          postalCode: store.postalCode,
+        },
+      })),
       {
         '@type': 'WebSite',
         '@id': websiteId,
         url: site.url,
         name: site.name,
         inLanguage: 'ja',
-        publisher: { '@id': businessId },
+        publisher: { '@id': holdingsId },
       },
       {
         '@type': 'WebPage',
@@ -38,6 +63,7 @@ export function createStructuredData(imageUrl: string, canonicalUrl: string) {
         '@type': 'LocalBusiness',
         '@id': businessId,
         name: site.name,
+        parentOrganization: { '@id': holdingsId },
         url: site.url,
         description: site.description,
         image: imageUrl,
